@@ -1,0 +1,804 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="OTP verification for blockchain coffee traceability system">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>OTP Verification | Blockchain Coffee Traceability</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="static/img/core-img/favicon.ico">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2C5530;
+            --primary-light: #4A7856;
+            --secondary: #D4A574;
+            --secondary-light: #E8D0B3;
+            --dark: #1A1A1A;
+            --light: #F9F7F4;
+            --gray: #6B7280;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --consumer-accent: #8e44ad;
+            --success: #27ae60;
+            --error: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--consumer-accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #7d3c98;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--consumer-accent);
+            border: 2px solid var(--consumer-accent);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--consumer-accent);
+            color: var(--white);
+        }
+
+        /* Header Styles */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .header-area.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .alazea-main-menu {
+            padding: 15px 0;
+        }
+
+        .nav-brand img {
+            height: 40px;
+        }
+
+        .classynav ul {
+            display: flex;
+            align-items: center;
+        }
+
+        .classynav ul li {
+            margin-left: 25px;
+        }
+
+        .classynav ul li a {
+            font-weight: 500;
+            color: var(--dark);
+            position: relative;
+            padding: 5px 0;
+        }
+
+        .classynav ul li a:hover {
+            color: var(--consumer-accent);
+        }
+
+        .classynav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--consumer-accent);
+            transition: var(--transition);
+        }
+
+        .classynav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .navbar-toggler {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* OTP Section */
+        .otp-verification-area {
+            padding: 150px 0 100px;
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            background: linear-gradient(rgba(249, 247, 244, 0.9), rgba(249, 247, 244, 0.9)), url('https://images.unsplash.com/photo-1551288049-bebda4e38f71?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+        }
+
+        .otp-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .otp-info {
+            padding-right: 20px;
+        }
+
+        .otp-info h2 {
+            font-size: 2.5rem;
+            color: var(--consumer-accent);
+            margin-bottom: 20px;
+        }
+
+        .otp-info p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(142, 68, 173, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .feature-icon i {
+            color: var(--consumer-accent);
+            font-size: 1.2rem;
+        }
+
+        .feature-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--consumer-accent);
+        }
+
+        .feature-text p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        .otp-form-container {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border-top: 4px solid var(--consumer-accent);
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-heading h3 {
+            font-size: 1.8rem;
+            color: var(--consumer-accent);
+        }
+
+        .form-heading p {
+            color: var(--gray);
+        }
+
+        .otp-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f9f9f9;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--consumer-accent);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.1);
+        }
+
+        .otp-input-group {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .otp-digit {
+            flex: 1;
+            height: 60px;
+            text-align: center;
+            font-size: 1.5rem;
+            font-weight: 600;
+            border: 2px solid #ddd;
+            border-radius: 8px;
+            background-color: #f9f9f9;
+            transition: var(--transition);
+        }
+
+        .otp-digit:focus {
+            outline: none;
+            border-color: var(--consumer-accent);
+            box-shadow: 0 0 0 3px rgba(142, 68, 173, 0.1);
+        }
+
+        .form-footer {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .security-notice {
+            background-color: rgba(142, 68, 173, 0.05);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--consumer-accent);
+        }
+
+        .security-notice i {
+            margin-right: 8px;
+        }
+
+        .resend-otp {
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .resend-otp a {
+            color: var(--consumer-accent);
+            font-weight: 500;
+        }
+
+        .resend-otp a:hover {
+            text-decoration: underline;
+        }
+
+        .countdown {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-top: 5px;
+        }
+
+        /* Footer */
+        .footer-area {
+            background: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-widget h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-widget p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copywrite-text {
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .otp-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .otp-info {
+                padding-right: 0;
+                text-align: center;
+            }
+            
+            .feature-item {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggler {
+                display: block;
+            }
+
+            .classynav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-10px);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+
+            .classynav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .classynav ul li {
+                margin: 0 0 15px 0;
+                width: 100%;
+            }
+            
+            .otp-verification-area {
+                padding: 130px 0 80px;
+            }
+            
+            .otp-form-container {
+                padding: 30px 25px;
+            }
+            
+            .otp-input-group {
+                gap: 8px;
+            }
+            
+            .otp-digit {
+                height: 50px;
+                font-size: 1.3rem;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .otp-info h2 {
+                font-size: 2rem;
+            }
+            
+            .feature-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .feature-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+            
+            .otp-input-group {
+                gap: 5px;
+            }
+            
+            .otp-digit {
+                height: 45px;
+                font-size: 1.2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Area -->
+    <header class="header-area">
+        <div class="alazea-main-menu">
+            <div class="container">
+                <nav class="classy-navbar justify-content-between" id="alazeaNav">
+                    <!-- Nav Brand -->
+                    <a href="index.html" class="nav-brand">
+                        <img src="static/img/core-img/logo.png" alt="Blockchain Coffee Traceability">
+                    </a>
+
+                    <!-- Navbar Toggler -->
+                    <div class="navbar-toggler" id="navbarToggler">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="classy-menu">
+                        <div class="classynav">
+                            <ul id="nav">
+                                <li><a href="/">Home</a></li>
+                                <li><a href="/loginpage">Login</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- OTP Verification Area -->
+    <section class="otp-verification-area">
+        <div class="container">
+            <div class="otp-container">
+                <div class="otp-info">
+                    <h2>Secure Verification</h2>
+                    <p>Enter the One-Time Password sent to your registered email or mobile number to complete your authentication and access the blockchain coffee traceability system.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-shield-alt"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Enhanced Security</h4>
+                                <p>Two-factor authentication for secure access</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-clock"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Time-Sensitive</h4>
+                                <p>OTP expires automatically for security</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-user-lock"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Account Protection</h4>
+                                <p>Prevents unauthorized access to your data</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="otp-form-container">
+                    <div class="form-heading">
+                        <h3>Enter OTP</h3>
+                        <p>Verify your identity to continue</p>
+                    </div>
+                    
+                    <form action="/predict_lo" method="post" class="otp-form">
+                        <!-- OTP Input Fields -->
+                        <div class="otp-input-group">
+                            <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" required>
+                            <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" required>
+                            <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" required>
+                            <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" required>
+                            <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" required>
+                            <input type="text" class="otp-digit" maxlength="1" pattern="[0-9]" required>
+                        </div>
+
+                        <!-- Hidden input for combined OTP -->
+                        <input type="hidden" id="message" name="message">
+
+                        <div class="form-footer">
+                            <button type="submit" class="btn btn-primary">Verify & Proceed</button>
+                            <div class="security-notice">
+                                <i class="fas fa-shield-alt"></i>
+                                Your security is our priority
+                            </div>
+                        </div>
+                    </form>
+
+                    <div class="resend-otp">
+                        <p>Didn't receive the code? <a href="#" id="resendLink">Resend OTP</a></p>
+                        <div class="countdown" id="countdown">Resend available in 1:59</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="footer-area">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-widget">
+                    <h4>About Us</h4>
+                    <p>We're dedicated to bringing transparency to the Thai coffee supply chain through blockchain technology, ensuring quality and fair practices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-widget">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="AdminLogin">Admin Login</a></li>
+                        <li><a href="Login">Consumer Login</a></li>
+                        <li><a href="Signup">Sign Up</a></li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Bangkok, Thailand</li>
+                        <li><i class="fas fa-phone"></i> +66 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@thaicoffeetrace.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copywrite-text">
+                    <p>&copy; <script>document.write(new Date().getFullYear());</script> Thai Coffee Traceability System. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-area');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('navbarToggler').addEventListener('click', function() {
+            document.getElementById('nav').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('#nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('nav').classList.remove('active');
+            });
+        });
+
+        // OTP Input Handling
+        const otpDigits = document.querySelectorAll('.otp-digit');
+        const hiddenInput = document.getElementById('message');
+        
+        otpDigits.forEach((digit, index) => {
+            digit.addEventListener('input', function() {
+                // Auto-focus next input
+                if (this.value.length === 1 && index < otpDigits.length - 1) {
+                    otpDigits[index + 1].focus();
+                }
+                
+                // Update hidden input
+                updateHiddenInput();
+            });
+            
+            digit.addEventListener('keydown', function(e) {
+                // Handle backspace
+                if (e.key === 'Backspace' && this.value.length === 0 && index > 0) {
+                    otpDigits[index - 1].focus();
+                }
+            });
+        });
+        
+        function updateHiddenInput() {
+            let otp = '';
+            otpDigits.forEach(digit => {
+                otp += digit.value;
+            });
+            hiddenInput.value = otp;
+        }
+
+        // Countdown timer for OTP resend
+        let countdownTime = 119; // 1 minute 59 seconds
+        const countdownElement = document.getElementById('countdown');
+        const resendLink = document.getElementById('resendLink');
+        
+        function updateCountdown() {
+            const minutes = Math.floor(countdownTime / 60);
+            const seconds = countdownTime % 60;
+            countdownElement.textContent = `Resend available in ${minutes}:${seconds.toString().padStart(2, '0')}`;
+            
+            if (countdownTime > 0) {
+                countdownTime--;
+                setTimeout(updateCountdown, 1000);
+            } else {
+                countdownElement.textContent = 'You can now resend OTP';
+                resendLink.style.pointerEvents = 'auto';
+                resendLink.style.opacity = '1';
+            }
+        }
+        
+        // Initialize countdown
+        resendLink.style.pointerEvents = 'none';
+        resendLink.style.opacity = '0.5';
+        updateCountdown();
+        
+        // Resend OTP functionality
+        resendLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            // Reset countdown
+            countdownTime = 119;
+            resendLink.style.pointerEvents = 'none';
+            resendLink.style.opacity = '0.5';
+            updateCountdown();
+            
+            // Show success message (in a real app, this would trigger an API call)
+            alert('OTP has been resent to your registered email');
+        });
+
+        // Form validation
+        document.querySelector('.otp-form').addEventListener('submit', function(e) {
+            const otp = hiddenInput.value;
+            if (otp.length !== 6) {
+                e.preventDefault();
+                alert('Please enter the complete 6-digit OTP.');
+            }
+        });
+    </script>
+</body>
+
+</html>

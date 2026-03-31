@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="View users in blockchain coffee traceability system">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>View Users | Blockchain Coffee Traceability</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2C5530;
+            --primary-light: #4A7856;
+            --secondary: #D4A574;
+            --secondary-light: #E8D0B3;
+            --dark: #1A1A1A;
+            --light: #F9F7F4;
+            --gray: #6B7280;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --admin-accent: #1e3a5f;
+            --success: #27ae60;
+            --error: #e74c3c;
+            --warning: #f39c12;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html, body {
+            height: 100%;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        .main-content {
+            flex: 1 0 auto;
+            width: 100%;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 10px 20px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--admin-accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #2a4a7a;
+            transform: translateY(-2px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header Styles */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.98);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.1);
+            transition: var(--transition);
+        }
+
+        .alazea-main-menu {
+            padding: 15px 0;
+        }
+
+        .nav-brand img {
+            height: 40px;
+        }
+
+        .classynav ul {
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+        }
+
+        .classynav ul li {
+            margin-left: 20px;
+        }
+
+        .classynav ul li a {
+            font-weight: 500;
+            color: var(--dark);
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .classynav ul li a:hover {
+            color: var(--admin-accent);
+        }
+
+        .nlink a {
+            background-color: var(--admin-accent);
+            color: var(--white);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .nlink a:hover {
+            background-color: #2a4a7a;
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* View Users Section */
+        .view-users-area {
+            padding: 120px 0 60px;
+            min-height: calc(100vh - 200px);
+            background: linear-gradient(rgba(249, 247, 244, 0.95), rgba(249, 247, 244, 0.95));
+        }
+
+        .users-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .users-header {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .users-header h2 {
+            font-size: 2.5rem;
+            color: var(--admin-accent);
+            margin-bottom: 15px;
+        }
+
+        .users-header p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .users-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border-radius: 12px;
+            padding: 25px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--admin-accent);
+            transition: var(--transition);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            background-color: rgba(30, 58, 95, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 15px;
+        }
+
+        .stat-icon i {
+            color: var(--admin-accent);
+            font-size: 1.5rem;
+        }
+
+        .stat-value {
+            font-size: 2rem;
+            font-weight: 700;
+            color: var(--admin-accent);
+            line-height: 1;
+            margin-bottom: 5px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .users-controls {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .search-filter-box {
+            display: flex;
+            gap: 15px;
+            flex-wrap: wrap;
+        }
+
+        .search-box {
+            position: relative;
+            min-width: 250px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 12px 15px 12px 45px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            transition: var(--transition);
+        }
+
+        .search-box input:focus {
+            outline: none;
+            border-color: var(--admin-accent);
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+        }
+
+        .search-box i {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--gray);
+        }
+
+        .filter-select {
+            padding: 12px 20px;
+            border: 1px solid #ddd;
+            border-radius: 50px;
+            font-size: 0.95rem;
+            background-color: var(--white);
+            cursor: pointer;
+            transition: var(--transition);
+            min-width: 150px;
+        }
+
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--admin-accent);
+        }
+
+        /* Users Table Container */
+        .users-table-container {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--admin-accent);
+            overflow: hidden;
+            margin-bottom: 40px;
+        }
+
+        /* Custom Table Styling */
+        .custom-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.95rem;
+        }
+
+        .custom-table thead {
+            background-color: #f8f9fa;
+        }
+
+        .custom-table th {
+            padding: 16px 20px;
+            text-align: left;
+            font-weight: 600;
+            color: var(--admin-accent);
+            border-bottom: 2px solid #e9ecef;
+            font-size: 0.9rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .custom-table td {
+            padding: 16px 20px;
+            border-bottom: 1px solid #e9ecef;
+            vertical-align: middle;
+            color: var(--dark);
+        }
+
+        .custom-table tbody tr {
+            transition: var(--transition);
+        }
+
+        .custom-table tbody tr:hover {
+            background-color: #f8f9fa;
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .custom-table tbody tr:last-child td {
+            border-bottom: none;
+        }
+
+        .username {
+            font-weight: 600;
+            color: var(--admin-accent);
+        }
+
+        .password {
+            font-family: monospace;
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .phone, .email, .address {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .user-type {
+            display: inline-block;
+            padding: 6px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            text-transform: capitalize;
+        }
+
+        .type-admin {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--error);
+        }
+
+        .type-consumer {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+
+        .type-farmer {
+            background-color: rgba(52, 152, 219, 0.1);
+            color: #3498db;
+        }
+
+        .type-distributor {
+            background-color: rgba(155, 89, 182, 0.1);
+            color: #9b59b6;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 60px 20px;
+            color: var(--gray);
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+
+        .empty-state h4 {
+            color: var(--gray);
+            margin-bottom: 15px;
+            font-size: 1.5rem;
+        }
+
+        .empty-state p {
+            margin-bottom: 25px;
+            font-size: 1.1rem;
+        }
+
+        /* Footer */
+        .footer-area {
+            background: linear-gradient(rgba(26, 26, 26, 0.95), rgba(26, 26, 26, 0.95));
+            color: var(--white);
+            padding: 50px 0 20px;
+            flex-shrink: 0;
+            margin-top: auto;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-widget h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-widget p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+            line-height: 1.7;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .contact-info li {
+            margin-bottom: 12px;
+            opacity: 0.8;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .contact-info li i {
+            margin-right: 10px;
+            margin-top: 3px;
+            color: var(--secondary);
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copywrite-text {
+            text-align: center;
+            opacity: 0.7;
+            font-size: 0.9rem;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .users-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .users-controls {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            
+            .search-filter-box {
+                width: 100%;
+            }
+            
+            .search-box {
+                flex: 1;
+                min-width: auto;
+            }
+
+            .custom-table {
+                display: block;
+                overflow-x: auto;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggler {
+                display: block;
+            }
+
+            .classynav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-10px);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+
+            .classynav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .classynav ul li {
+                margin: 0 0 15px 0;
+                width: 100%;
+            }
+            
+            .view-users-area {
+                padding: 100px 0 40px;
+            }
+            
+            .users-table-container {
+                padding: 20px 15px;
+            }
+            
+            .users-stats {
+                grid-template-columns: 1fr;
+            }
+            
+            .custom-table th,
+            .custom-table td {
+                padding: 12px 15px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .users-header h2 {
+                font-size: 2rem;
+            }
+            
+            .search-filter-box {
+                flex-direction: column;
+            }
+            
+            .filter-select {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Area -->
+    <header class="header-area">
+        <div class="alazea-main-menu">
+            <div class="container">
+                <nav class="classy-navbar justify-content-between" id="alazeaNav">
+                    <!-- Nav Brand -->
+                    <a href="index.html" class="nav-brand">
+                        <div style="font-size: 1.5rem; font-weight: bold; color: var(--admin-accent);">☕ CoffeeTrace</div>
+                    </a>
+
+                    <!-- Navbar Toggler -->
+                    <div class="navbar-toggler" id="navbarToggler">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="classy-menu">
+                        <div class="classynav">
+                            <ul id="nav">
+                                <li class="nlink"><a href="AddProduct">Add Product</a></li>
+                                <li class="nlink"><a href="ViewProduct">View Products</a></li>
+                                <li class="nlink"><a href="ViewUsers">View Users</a></li>
+                                <li class="nlink"><a href="index">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        <!-- View Users Area -->
+        <section class="view-users-area">
+            <div class="container">
+                <div class="users-container">
+                    <div class="users-header">
+                        <h2>User Management</h2>
+                        <p>Monitor and manage all users in the blockchain coffee traceability system</p>
+                    </div>
+
+                    <!-- User Statistics -->
+                    <div class="users-stats">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-value">156</div>
+                            <div class="stat-label">Total Users</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-user-shield"></i>
+                            </div>
+                            <div class="stat-value">8</div>
+                            <div class="stat-label">Administrators</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Consumers</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-truck"></i>
+                            </div>
+                            <div class="stat-value">23</div>
+                            <div class="stat-label">Distributors</div>
+                        </div>
+                    </div>
+
+                    <!-- Users Controls -->
+                    <div class="users-controls">
+                        <div class="search-filter-box">
+                            <div class="search-box">
+                                <i class="fas fa-search"></i>
+                                <input type="text" placeholder="Search users...">
+                            </div>
+                            <select class="filter-select">
+                                <option value="">All User Types</option>
+                                <option value="admin">Administrator</option>
+                                <option value="consumer">Consumer</option>
+                                <option value="farmer">Farmer</option>
+                                <option value="distributor">Distributor</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Users Table View -->
+                    <div class="users-table-container">
+                        <table class="custom-table">
+                            <thead>
+                                <tr>
+                                    <th>Username</th>
+                                    <th>Password</th>
+                                    <th>Phone No</th>
+                                    <th>Email ID</th>
+                                    <th>Address</th>
+                                    <th>User Type</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Example user row - this will be replaced with actual data from Flask -->
+                                
+                                <!-- More rows will be dynamically added here from Flask -->
+                                {{ msg | safe }}
+                            </tbody>
+                        </table>
+
+                        <!-- Empty State (if no users) -->
+                        <div class="empty-state" style="display: none;">
+                            <i class="fas fa-users"></i>
+                            <h4>No Users Found</h4>
+                            <p>There are currently no users registered in the system.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <!-- Footer Area -->
+    <footer class="footer-area">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-widget">
+                    <h4>About Us</h4>
+                    <p>We're dedicated to bringing transparency to the Thai coffee supply chain through blockchain technology, ensuring quality and fair practices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-widget">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="AdminLogin">Admin Login</a></li>
+                        <li><a href="Login">Consumer Login</a></li>
+                        <li><a href="Signup">Sign Up</a></li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h4>Contact Info</h4>
+                    <ul class="contact-info">
+                        <li><i class="fas fa-map-marker-alt"></i> Bangkok, Thailand</li>
+                        <li><i class="fas fa-phone"></i> +66 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@thaicoffeetrace.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copywrite-text">
+                    <p>&copy; 2025 Thai Coffee Traceability System. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Mobile menu toggle
+        document.getElementById('navbarToggler').addEventListener('click', function() {
+            document.getElementById('nav').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('#nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('nav').classList.remove('active');
+            });
+        });
+
+        // Search functionality
+        const searchInput = document.querySelector('.search-box input');
+        searchInput.addEventListener('input', function() {
+            const searchTerm = this.value.toLowerCase();
+            const tableRows = document.querySelectorAll('.custom-table tbody tr');
+            
+            let visibleRows = 0;
+            
+            tableRows.forEach(row => {
+                const text = row.textContent.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = '';
+                    visibleRows++;
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+            
+            // Show empty state if no results
+            const emptyState = document.querySelector('.empty-state');
+            if (visibleRows === 0 && searchTerm !== '') {
+                emptyState.style.display = 'block';
+            } else {
+                emptyState.style.display = 'none';
+            }
+        });
+
+        // User type filter functionality
+        const userTypeFilter = document.querySelector('.filter-select');
+        userTypeFilter.addEventListener('change', function() {
+            const selectedType = this.value;
+            const tableRows = document.querySelectorAll('.custom-table tbody tr');
+            
+            tableRows.forEach(row => {
+                const userType = row.querySelector('.user-type').textContent.toLowerCase();
+                if (selectedType === '' || userType === selectedType) {
+                    row.style.display = '';
+                } else {
+                    row.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+
+</html>

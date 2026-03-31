@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Consumer dashboard for blockchain coffee traceability system">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Consumer Dashboard | Blockchain Coffee Traceability</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="static/img/core-img/favicon.ico">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2C5530;
+            --primary-light: #4A7856;
+            --secondary: #D4A574;
+            --secondary-light: #E8D0B3;
+            --dark: #1A1A1A;
+            --light: #F9F7F4;
+            --gray: #6B7280;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --consumer-accent: #8e44ad;
+            --success: #27ae60;
+            --error: #e74c3c;
+            --warning: #f39c12;
+            --info: #3498db;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--consumer-accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #7d3c98;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--consumer-accent);
+            border: 2px solid var(--consumer-accent);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--consumer-accent);
+            color: var(--white);
+        }
+
+        /* Header Styles */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .header-area.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .alazea-main-menu {
+            padding: 15px 0;
+        }
+
+        .nav-brand img {
+            height: 40px;
+        }
+
+        .classynav ul {
+            display: flex;
+            align-items: center;
+        }
+
+        .classynav ul li {
+            margin-left: 15px;
+        }
+
+        .classynav ul li a {
+            font-weight: 500;
+            color: var(--dark);
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .classynav ul li a:hover {
+            color: var(--consumer-accent);
+        }
+
+        .classynav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--consumer-accent);
+            transition: var(--transition);
+        }
+
+        .classynav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .nlink a {
+            background-color: var(--consumer-accent);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .nlink a:hover {
+            background-color: #7d3c98;
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Consumer Dashboard Section */
+        .consumer-dashboard-area {
+            padding: 150px 0 100px;
+            min-height: 100vh;
+            background: linear-gradient(rgba(249, 247, 244, 0.9), rgba(249, 247, 244, 0.9)), url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+        }
+
+        .dashboard-container {
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 60px;
+            padding: 40px;
+            background-color: var(--white);
+            border-radius: 20px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--consumer-accent);
+        }
+
+        .welcome-section h1 {
+            font-size: 2.8rem;
+            color: var(--consumer-accent);
+            margin-bottom: 15px;
+        }
+
+        .welcome-section p {
+            font-size: 1.2rem;
+            color: var(--gray);
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .dashboard-stats {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            margin-bottom: 50px;
+        }
+
+        .stat-card {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--consumer-accent);
+            transition: var(--transition);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--consumer-accent), #7d3c98);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15);
+        }
+
+        .stat-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(142, 68, 173, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .stat-icon i {
+            color: var(--consumer-accent);
+            font-size: 1.8rem;
+        }
+
+        .stat-value {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--consumer-accent);
+            line-height: 1;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            color: var(--gray);
+            font-size: 1rem;
+            font-weight: 500;
+        }
+
+        .stat-trend {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+
+        .trend-up {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+        }
+
+        .trend-down {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--error);
+        }
+
+        .quick-actions {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--consumer-accent);
+            margin-bottom: 50px;
+        }
+
+        .section-title {
+            margin-bottom: 35px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+            color: var(--consumer-accent);
+            display: flex;
+            align-items: center;
+        }
+
+        .section-title h2 i {
+            margin-right: 12px;
+            color: var(--consumer-accent);
+        }
+
+        .actions-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .action-card {
+            background-color: #f8f9fa;
+            border-radius: 15px;
+            padding: 30px 25px;
+            text-align: center;
+            transition: var(--transition);
+            border: 2px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .action-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--consumer-accent), #7d3c98);
+        }
+
+        .action-card:hover {
+            background-color: var(--white);
+            transform: translateY(-5px);
+            box-shadow: var(--shadow);
+            border-color: var(--consumer-accent);
+        }
+
+        .action-icon {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(135deg, var(--consumer-accent), #7d3c98);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .action-icon i {
+            color: var(--white);
+            font-size: 2rem;
+        }
+
+        .action-title {
+            margin-bottom: 15px;
+        }
+
+        .action-title h3 {
+            font-size: 1.4rem;
+            color: var(--consumer-accent);
+            margin-bottom: 8px;
+        }
+
+        .action-title p {
+            color: var(--gray);
+            font-size: 0.95rem;
+            line-height: 1.5;
+        }
+
+        .recent-activity {
+            background-color: var(--white);
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            border-top: 4px solid var(--consumer-accent);
+        }
+
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .activity-item {
+            display: flex;
+            align-items: center;
+            padding: 20px;
+            background-color: #f8f9fa;
+            border-radius: 12px;
+            transition: var(--transition);
+        }
+
+        .activity-item:hover {
+            background-color: #e9ecef;
+            transform: translateX(5px);
+        }
+
+        .activity-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(142, 68, 173, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 20px;
+            flex-shrink: 0;
+        }
+
+        .activity-icon i {
+            color: var(--consumer-accent);
+            font-size: 1.2rem;
+        }
+
+        .activity-content {
+            flex: 1;
+        }
+
+        .activity-content h4 {
+            font-size: 1.1rem;
+            color: var(--dark);
+            margin-bottom: 5px;
+        }
+
+        .activity-content p {
+            color: var(--gray);
+            font-size: 0.9rem;
+            margin-bottom: 0;
+        }
+
+        .activity-time {
+            color: var(--gray);
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+
+        /* Footer */
+        .footer-area {
+            background: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-widget h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-widget p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copywrite-text {
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 1200px) {
+            .actions-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media (max-width: 992px) {
+            .dashboard-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            
+            .actions-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggler {
+                display: block;
+            }
+
+            .classynav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-10px);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+
+            .classynav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .classynav ul li {
+                margin: 0 0 15px 0;
+                width: 100%;
+            }
+            
+            .consumer-dashboard-area {
+                padding: 130px 0 80px;
+            }
+            
+            .welcome-section {
+                padding: 30px 20px;
+            }
+            
+            .welcome-section h1 {
+                font-size: 2.3rem;
+            }
+            
+            .quick-actions,
+            .recent-activity {
+                padding: 30px 25px;
+            }
+            
+            .dashboard-stats {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .welcome-section h1 {
+                font-size: 2rem;
+            }
+            
+            .stat-card {
+                padding: 25px 20px;
+            }
+            
+            .stat-value {
+                font-size: 2rem;
+            }
+            
+            .activity-item {
+                flex-direction: column;
+                text-align: center;
+                gap: 15px;
+            }
+            
+            .activity-icon {
+                margin-right: 0;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Area -->
+    <header class="header-area">
+        <div class="alazea-main-menu">
+            <div class="container">
+                <nav class="classy-navbar justify-content-between" id="alazeaNav">
+                    <!-- Nav Brand -->
+                    <a href="index.html" class="nav-brand">
+                        <img src="static/img/core-img/logo.png" alt="Blockchain Coffee Traceability">
+                    </a>
+
+                    <!-- Navbar Toggler -->
+                    <div class="navbar-toggler" id="navbarToggler">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="classy-menu">
+                        <div class="classynav">
+                            <ul id="nav">
+                                <li class="nlink"><a href="RetrieveData">Retrieve Data</a></li>
+                                <li class="nlink"><a href="AuthenticateScan">Authenticate Scan</a></li>
+                                <li class="nlink"><a href="viewpred">View Prediction</a></li>
+                                <li class="nlink"><a href="index">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Consumer Dashboard Area -->
+    <section class="consumer-dashboard-area">
+        <div class="container">
+            <div class="dashboard-container">
+                <!-- Welcome Section -->
+                <div class="welcome-section">
+                    <h1>Welcome to Your Dashboard</h1>
+                    <p>Track, verify, and explore premium Thai coffee products with complete blockchain transparency</p>
+                </div>
+
+                <!-- Dashboard Statistics -->
+                <div class="dashboard-stats">
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-coffee"></i>
+                        </div>
+                        <div class="stat-value">28</div>
+                        <div class="stat-label">Products Tracked</div>
+                        <div class="stat-trend trend-up">+12% this month</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <div class="stat-value">15</div>
+                        <div class="stat-label">QR Scans</div>
+                        <div class="stat-trend trend-up">+8% this week</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-shield-check"></i>
+                        </div>
+                        <div class="stat-value">100%</div>
+                        <div class="stat-label">Authentic Products</div>
+                        <div class="stat-trend trend-up">Verified</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon">
+                            <i class="fas fa-chart-line"></i>
+                        </div>
+                        <div class="stat-value">24</div>
+                        <div class="stat-label">Predictions Viewed</div>
+                        <div class="stat-trend trend-up">+15% growth</div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <div class="section-title">
+                        <h2><i class="fas fa-bolt"></i> Quick Actions</h2>
+                    </div>
+                    <div class="actions-grid">
+                        <a href="RetrieveData" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-database"></i>
+                            </div>
+                            <div class="action-title">
+                                <h3>Retrieve Product Data</h3>
+                                <p>Access complete blockchain-verified information about coffee products</p>
+                            </div>
+                        </a>
+                        <a href="AuthenticateScan" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <div class="action-title">
+                                <h3>Authenticate Scan</h3>
+                                <p>Verify product authenticity using QR codes and blockchain technology</p>
+                            </div>
+                        </a>
+                        <a href="viewpred" class="action-card">
+                            <div class="action-icon">
+                                <i class="fas fa-chart-bar"></i>
+                            </div>
+                            <div class="action-title">
+                                <h3>View Predictions</h3>
+                                <p>Explore AI-powered insights and agricultural predictions</p>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <div class="section-title">
+                        <h2><i class="fas fa-history"></i> Recent Activity</h2>
+                    </div>
+                    <div class="activity-list">
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Product Authenticated</h4>
+                                <p>Successfully verified "Premium Thai Arabica Coffee" using QR scan</p>
+                            </div>
+                            <div class="activity-time">2 hours ago</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Data Retrieved</h4>
+                                <p>Viewed complete supply chain data for "Northern Thai Blend"</p>
+                            </div>
+                            <div class="activity-time">1 day ago</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-chart-line"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>Prediction Viewed</h4>
+                                <p>Analyzed agricultural predictions for optimal harvest timeline</p>
+                            </div>
+                            <div class="activity-time">2 days ago</div>
+                        </div>
+                        <div class="activity-item">
+                            <div class="activity-icon">
+                                <i class="fas fa-coffee"></i>
+                            </div>
+                            <div class="activity-content">
+                                <h4>New Product Tracked</h4>
+                                <p>Added "Chiang Mai Single Origin" to your tracked products</p>
+                            </div>
+                            <div class="activity-time">3 days ago</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="footer-area">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-widget">
+                    <h4>About Us</h4>
+                    <p>We're dedicated to bringing transparency to the Thai coffee supply chain through blockchain technology, ensuring quality and fair practices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-widget">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="AdminLogin">Admin Login</a></li>
+                        <li><a href="Login">Consumer Login</a></li>
+                        <li><a href="Signup">Sign Up</a></li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Bangkok, Thailand</li>
+                        <li><i class="fas fa-phone"></i> +66 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@thaicoffeetrace.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copywrite-text">
+                    <p>&copy; <script>document.write(new Date().getFullYear());</script> Thai Coffee Traceability System. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-area');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('navbarToggler').addEventListener('click', function() {
+            document.getElementById('nav').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('#nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('nav').classList.remove('active');
+            });
+        });
+
+        // File preview functionality (kept for consistency)
+        $(function(){
+            $('input[type=file]').change(previewFile);
+            
+            function previewFile() {
+                var el=$('#preview');
+                var preview = $(document.createElement('img'))[0];
+                preview.height=200;
+                var file    = document.querySelector('input[type=file]').files[0];
+                var reader  = new FileReader();
+
+                reader.onloadend = function () {
+                    preview.src = reader.result;
+                }
+
+                if (file) {
+                    reader.readAsDataURL(file);
+                } else {
+                    preview.src = "";
+                }
+                var imgdiv=$(document.createElement('div')).append(preview).append('<span>x</span>');
+                $(imgdiv).find('span').click(function(){
+                    $(this).parent().remove();
+                });
+                el.append(imgdiv);
+            }
+        });
+    </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+</body>
+
+</html>

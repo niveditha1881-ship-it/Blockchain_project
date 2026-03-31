@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Add product to blockchain coffee traceability system">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Add Product | Blockchain Coffee Traceability</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="static/img/core-img/favicon.ico">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2C5530;
+            --primary-light: #4A7856;
+            --secondary: #D4A574;
+            --secondary-light: #E8D0B3;
+            --dark: #1A1A1A;
+            --light: #F9F7F4;
+            --gray: #6B7280;
+            --white: #FFFFFF;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+            --admin-accent: #1e3a5f;
+            --success: #27ae60;
+            --error: #e74c3c;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: var(--light);
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 1rem;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: 50px;
+            font-weight: 500;
+            text-align: center;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background-color: var(--admin-accent);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: #2a4a7a;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-secondary {
+            background-color: var(--secondary);
+            color: var(--dark);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--secondary-light);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Header Styles */
+        .header-area {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background-color: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0, 0, 0, 0.05);
+            transition: var(--transition);
+        }
+
+        .header-area.scrolled {
+            background-color: rgba(255, 255, 255, 0.98);
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .alazea-main-menu {
+            padding: 15px 0;
+        }
+
+        .nav-brand img {
+            height: 40px;
+        }
+
+        .classynav ul {
+            display: flex;
+            align-items: center;
+        }
+
+        .classynav ul li {
+            margin-left: 15px;
+        }
+
+        .classynav ul li a {
+            font-weight: 500;
+            color: var(--dark);
+            position: relative;
+            padding: 5px 0;
+            font-size: 0.9rem;
+        }
+
+        .classynav ul li a:hover {
+            color: var(--admin-accent);
+        }
+
+        .classynav ul li a::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--admin-accent);
+            transition: var(--transition);
+        }
+
+        .classynav ul li a:hover::after {
+            width: 100%;
+        }
+
+        .nlink a {
+            background-color: var(--admin-accent);
+            color: var(--white);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+        }
+
+        .nlink a:hover {
+            background-color: #2a4a7a;
+            transform: translateY(-2px);
+        }
+
+        .navbar-toggler {
+            display: none;
+            cursor: pointer;
+        }
+
+        /* Add Product Section */
+        .add-product-area {
+            padding: 150px 0 100px;
+            min-height: 100vh;
+            background: linear-gradient(rgba(249, 247, 244, 0.9), rgba(249, 247, 244, 0.9)), url('https://images.unsplash.com/photo-1447933601403-0c6688de566e?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+        }
+
+        .add-product-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 60px;
+            align-items: start;
+        }
+
+        .product-info {
+            padding-right: 20px;
+        }
+
+        .product-info h2 {
+            font-size: 2.5rem;
+            color: var(--admin-accent);
+            margin-bottom: 20px;
+        }
+
+        .product-info p {
+            font-size: 1.1rem;
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .features-list {
+            margin-top: 30px;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .feature-icon {
+            width: 50px;
+            height: 50px;
+            background-color: rgba(30, 58, 95, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-right: 15px;
+            flex-shrink: 0;
+        }
+
+        .feature-icon i {
+            color: var(--admin-accent);
+            font-size: 1.2rem;
+        }
+
+        .feature-text h4 {
+            font-size: 1.1rem;
+            margin-bottom: 5px;
+            color: var(--admin-accent);
+        }
+
+        .feature-text p {
+            font-size: 0.95rem;
+            margin-bottom: 0;
+        }
+
+        .add-product-form-container {
+            background-color: var(--white);
+            border-radius: 15px;
+            padding: 40px;
+            box-shadow: var(--shadow);
+            position: relative;
+            border-top: 4px solid var(--admin-accent);
+        }
+
+        .form-heading {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .form-heading h3 {
+            font-size: 1.8rem;
+            color: var(--admin-accent);
+        }
+
+        .form-heading p {
+            color: var(--gray);
+        }
+
+        .add-product-form {
+            width: 100%;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            font-size: 1rem;
+            transition: var(--transition);
+            background-color: #f9f9f9;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: var(--admin-accent);
+            background-color: var(--white);
+            box-shadow: 0 0 0 3px rgba(30, 58, 95, 0.1);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .form-footer {
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .blockchain-notice {
+            background-color: rgba(30, 58, 95, 0.05);
+            border-radius: 8px;
+            padding: 15px;
+            margin-top: 20px;
+            text-align: center;
+            font-size: 0.9rem;
+            color: var(--admin-accent);
+        }
+
+        .blockchain-notice i {
+            margin-right: 8px;
+        }
+
+        /* Message Styles */
+        .message {
+            padding: 12px 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .message.error {
+            background-color: rgba(231, 76, 60, 0.1);
+            color: var(--error);
+            border: 1px solid rgba(231, 76, 60, 0.2);
+        }
+
+        .message.success {
+            background-color: rgba(39, 174, 96, 0.1);
+            color: var(--success);
+            border: 1px solid rgba(39, 174, 96, 0.2);
+        }
+
+        /* Preview Styles */
+        .preview-container {
+            margin-top: 20px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .preview-item {
+            position: relative;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-item img {
+            display: block;
+            max-width: 200px;
+            height: auto;
+        }
+
+        .preview-item span {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background: rgba(231, 76, 60, 0.8);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        /* Footer */
+        .footer-area {
+            background: linear-gradient(rgba(26, 26, 26, 0.9), rgba(26, 26, 26, 0.9)), url('https://images.unsplash.com/photo-1506619216599-9d16d0903dfd?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=1200&q=80') center/cover no-repeat;
+            color: var(--white);
+            padding: 60px 0 20px;
+        }
+
+        .footer-main {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 40px;
+        }
+
+        .footer-widget h4 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-widget h4::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-widget p {
+            margin-bottom: 20px;
+            opacity: 0.8;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            opacity: 0.8;
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            opacity: 1;
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .social-links a {
+            width: 40px;
+            height: 40px;
+            background-color: rgba(255, 255, 255, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: var(--transition);
+        }
+
+        .social-links a:hover {
+            background-color: var(--secondary);
+            transform: translateY(-3px);
+        }
+
+        .footer-bottom {
+            padding: 25px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .copywrite-text {
+            text-align: center;
+            opacity: 0.7;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .add-product-container {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+            
+            .product-info {
+                padding-right: 0;
+                text-align: center;
+            }
+            
+            .feature-item {
+                justify-content: center;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar-toggler {
+                display: block;
+            }
+
+            .classynav ul {
+                flex-direction: column;
+                position: absolute;
+                top: 100%;
+                left: 0;
+                width: 100%;
+                background-color: var(--white);
+                box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+                padding: 20px;
+                transform: translateY(-10px);
+                opacity: 0;
+                visibility: hidden;
+                transition: var(--transition);
+            }
+
+            .classynav ul.active {
+                transform: translateY(0);
+                opacity: 1;
+                visibility: visible;
+            }
+
+            .classynav ul li {
+                margin: 0 0 15px 0;
+                width: 100%;
+            }
+            
+            .add-product-area {
+                padding: 130px 0 80px;
+            }
+            
+            .add-product-form-container {
+                padding: 30px 25px;
+            }
+            
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .product-info h2 {
+                font-size: 2rem;
+            }
+            
+            .feature-item {
+                flex-direction: column;
+                text-align: center;
+            }
+            
+            .feature-icon {
+                margin-right: 0;
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header Area -->
+    <header class="header-area">
+        <div class="alazea-main-menu">
+            <div class="container">
+                <nav class="classy-navbar justify-content-between" id="alazeaNav">
+                    <!-- Nav Brand -->
+                    <a href="index.html" class="nav-brand">
+                        <img src="static/img/core-img/logo.png" alt="Blockchain Coffee Traceability">
+                    </a>
+
+                    <!-- Navbar Toggler -->
+                    <div class="navbar-toggler" id="navbarToggler">
+                        <span></span>
+                        <span></span>
+                        <span></span>
+                    </div>
+
+                    <!-- Menu -->
+                    <div class="classy-menu">
+                        <div class="classynav">
+                            <ul id="nav">
+                                <li class="nlink"><a href="AddProduct">Add Product</a></li>
+                                <li class="nlink"><a href="ViewProduct">View Products</a></li>
+                                <li class="nlink"><a href="ViewUsers">View Users</a></li>
+                                <li class="nlink"><a href="index">Logout</a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Add Product Area -->
+    <section class="add-product-area">
+        <div class="container">
+            <div class="add-product-container">
+                <div class="product-info">
+                    <h2>Add New Product</h2>
+                    <p>Register a new coffee product in the blockchain traceability system. Each product will receive a unique QR code for complete supply chain tracking.</p>
+                    
+                    <div class="features-list">
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-qrcode"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>QR Code Generation</h4>
+                                <p>Each product gets a unique QR code for traceability</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-link"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Blockchain Integration</h4>
+                                <p>Product data is securely stored on the blockchain</p>
+                            </div>
+                        </div>
+                        <div class="feature-item">
+                            <div class="feature-icon">
+                                <i class="fas fa-history"></i>
+                            </div>
+                            <div class="feature-text">
+                                <h4>Complete Traceability</h4>
+                                <p>Track the product through the entire supply chain</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="add-product-form-container">
+                    <div class="form-heading">
+                        <h3>Product Details</h3>
+                        <p>Enter the product information below</p>
+                    </div>
+                    
+                    <!-- Message Display -->
+                    {% if msg %}
+                    <div class="message {% if 'error' in msg|lower %}error{% else %}success{% endif %}">
+                        {{ msg | safe }}
+                    </div>
+                    {% endif %}
+                    
+                    <form action="/qrgen" method="post" class="add-product-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="t1" class="form-label">Product ID</label>
+                                <input type="text" class="form-control" id="t1" name="t1" placeholder="Enter product ID" required>
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="t2" class="form-label">Product Name</label>
+                                <input type="text" class="form-control" id="t2" name="t2" placeholder="Enter product name" required>
+                            </div>
+                        </div>
+                        
+                        <div class="form-footer">
+                            <button type="submit" class="btn btn-primary">Generate QR Code & Add Product</button>
+                            <div class="blockchain-notice">
+                                <i class="fas fa-shield-alt"></i>
+                                This product will be registered on the blockchain
+                            </div>
+                        </div>
+                    </form>
+                    
+                    <!-- Image Preview Area -->
+                    <div id="preview" class="preview-container"></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer Area -->
+    <footer class="footer-area">
+        <div class="container">
+            <div class="footer-main">
+                <div class="footer-widget">
+                    <h4>About Us</h4>
+                    <p>We're dedicated to bringing transparency to the Thai coffee supply chain through blockchain technology, ensuring quality and fair practices.</p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook-f"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin-in"></i></a>
+                    </div>
+                </div>
+                <div class="footer-widget">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="/">Home</a></li>
+                        <li><a href="AdminLogin">Admin Login</a></li>
+                        <li><a href="Login">Consumer Login</a></li>
+                        <li><a href="Signup">Sign Up</a></li>
+                    </ul>
+                </div>
+                <div class="footer-widget">
+                    <h4>Contact Info</h4>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Bangkok, Thailand</li>
+                        <li><i class="fas fa-phone"></i> +66 123 456 789</li>
+                        <li><i class="fas fa-envelope"></i> info@thaicoffeetrace.com</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <div class="copywrite-text">
+                    <p>&copy; <script>document.write(new Date().getFullYear());</script> Thai Coffee Traceability System. All rights reserved.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script>
+        // Navbar scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.querySelector('.header-area');
+            if (window.scrollY > 50) {
+                header.classList.add('scrolled');
+            } else {
+                header.classList.remove('scrolled');
+            }
+        });
+
+        // Mobile menu toggle
+        document.getElementById('navbarToggler').addEventListener('click', function() {
+            document.getElementById('nav').classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking on a link
+        const navLinks = document.querySelectorAll('#nav a');
+        navLinks.forEach(link => {
+            link.addEventListener('click', function() {
+                document.getElementById('nav').classList.remove('active');
+            });
+        });
+
+        // Form validation feedback
+        const formControls = document.querySelectorAll('.form-control');
+        formControls.forEach(control => {
+            control.addEventListener('blur', function() {
+                if (this.checkValidity()) {
+                    this.style.borderColor = '#1e3a5f';
+                } else {
+                    this.style.borderColor = '#e74c3c';
+                }
+            });
+        });
+
+        // Auto-hide message after 5 seconds
+        const message = document.querySelector('.message');
+        if (message) {
+            setTimeout(() => {
+                message.style.opacity = '0';
+                message.style.transition = 'opacity 0.5s ease';
+                setTimeout(() => {
+                    message.style.display = 'none';
+                }, 500);
+            }, 5000);
+        }
+
+        // File preview functionality
+        $(function(){
+            $('input[type=file]').change(previewFile);
+            
+            function previewFile() {
+                var el=$('#preview');
+                var preview = $(document.createElement('img'))[0];
+                preview.height=200;
+                var file    = document.querySelector('input[type=file]').files[0];
+                var reader  = new FileReader();
+
+                reader.onloadend = function () {
+                    preview.src = reader.result;
+                }
+
+                if (file) {
+                    reader.readAsDataURL(file);
+                } else {
+                    preview.src = "";
+                }
+                var imgdiv=$(document.createElement('div')).addClass('preview-item').append(preview).append('<span>x</span>');
+                $(imgdiv).find('span').click(function(){
+                    $(this).parent().remove();
+                });
+                el.append(imgdiv);
+            }
+        });
+    </script>
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="description" content="Authenticate product scans using barcode images">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+    <title>Authenticate Scan | Blockchain Coffee Traceability</title>
+
+    <!-- Favicon -->
+    <link rel="icon" href="static/img/core-img/favicon.ico">
+
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2A4B3E;
+            --primary-light: #3A6B5A;
+            --secondary: #D4A96A;
+            --accent: #8B4513;
+            --light: #F8F9FA;
+            --dark: #212529;
+            --gray: #6C757D;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --border-radius: 12px;
+            --shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+            --transition: all 0.3s ease;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--dark);
+            background-color: #fefefe;
+            overflow-x: hidden;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        /* Header Styles */
+        header {
+            background-color: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .header-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 40px;
+        }
+
+        .logo-text {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-left: 10px;
+            color: var(--primary);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 30px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            padding: 8px 0;
+            position: relative;
+            transition: var(--transition);
+        }
+
+        .nav-link:hover {
+            color: var(--secondary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background-color: var(--secondary);
+            transition: var(--transition);
+        }
+
+        .nav-link:hover::after {
+            width: 100%;
+        }
+
+        .nav-link.active {
+            color: var(--secondary);
+        }
+
+        .nav-link.active::after {
+            width: 100%;
+        }
+
+        .mobile-toggle {
+            display: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 40vh;
+            background: linear-gradient(rgba(42, 75, 62, 0.7), rgba(42, 75, 62, 0.5)), url('static/img/bg-img/1.jpg') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            margin-top: 70px;
+            padding: 0 20px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+        }
+
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.2;
+        }
+
+        .hero p {
+            font-size: 1.1rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            border-radius: var(--border-radius);
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            transition: var(--transition);
+            cursor: pointer;
+            border: none;
+            font-size: 0.9rem;
+        }
+
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            background-color: var(--accent);
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--primary);
+            border: 2px solid var(--primary);
+        }
+
+        .btn-outline:hover {
+            background-color: var(--primary);
+            color: white;
+            transform: translateY(-3px);
+            box-shadow: var(--shadow);
+        }
+
+        /* Scan Section */
+        .scan-section {
+            padding: 80px 0;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95)), url('static/img/bg-img/2.jpg') center/cover no-repeat;
+        }
+
+        .scan-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 50px;
+            align-items: start;
+        }
+
+        .scan-content h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 20px;
+            font-weight: 700;
+        }
+
+        .scan-content p {
+            color: var(--gray);
+            margin-bottom: 30px;
+        }
+
+        .scan-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 40px;
+            box-shadow: var(--shadow);
+        }
+
+        .scan-card h3 {
+            font-size: 1.5rem;
+            margin-bottom: 25px;
+            color: var(--primary);
+            text-align: center;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: var(--dark);
+        }
+
+        .file-upload-area {
+            border: 2px dashed #e0e0e0;
+            border-radius: var(--border-radius);
+            padding: 40px 20px;
+            text-align: center;
+            transition: var(--transition);
+            cursor: pointer;
+            margin-bottom: 20px;
+        }
+
+        .file-upload-area:hover {
+            border-color: var(--secondary);
+            background-color: rgba(212, 169, 106, 0.05);
+        }
+
+        .file-upload-area.dragover {
+            border-color: var(--secondary);
+            background-color: rgba(212, 169, 106, 0.1);
+        }
+
+        .file-upload-icon {
+            font-size: 3rem;
+            color: var(--secondary);
+            margin-bottom: 15px;
+        }
+
+        .file-upload-text {
+            margin-bottom: 15px;
+        }
+
+        .file-upload-text h4 {
+            font-size: 1.2rem;
+            margin-bottom: 8px;
+            color: var(--primary);
+        }
+
+        .file-upload-text p {
+            color: var(--gray);
+            font-size: 0.9rem;
+        }
+
+        .file-input {
+            display: none;
+        }
+
+        .file-upload-btn {
+            display: inline-block;
+            padding: 10px 20px;
+            background-color: var(--light);
+            color: var(--primary);
+            border-radius: var(--border-radius);
+            font-weight: 500;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+
+        .file-upload-btn:hover {
+            background-color: var(--secondary);
+            color: white;
+        }
+
+        .file-info {
+            margin-top: 15px;
+            font-size: 0.9rem;
+            color: var(--gray);
+        }
+
+        .supported-formats {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+
+        .format-badge {
+            padding: 4px 10px;
+            background-color: var(--light);
+            border-radius: 20px;
+            font-size: 0.8rem;
+            color: var(--gray);
+        }
+
+        .alert {
+            padding: 12px 15px;
+            border-radius: var(--border-radius);
+            margin-bottom: 20px;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .alert-danger {
+            background-color: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            border-left: 4px solid var(--danger);
+        }
+
+        .alert-success {
+            background-color: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            border-left: 4px solid var(--success);
+        }
+
+        #preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            margin-top: 20px;
+            justify-content: center;
+        }
+
+        .preview-item {
+            position: relative;
+            width: 200px;
+            height: 150px;
+            border-radius: var(--border-radius);
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .preview-item span {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            background-color: rgba(0, 0, 0, 0.5);
+            color: white;
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .preview-item span:hover {
+            background-color: rgba(0, 0, 0, 0.8);
+        }
+
+        /* Features Section */
+        .features-section {
+            padding: 60px 0;
+            background-color: var(--light);
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--primary);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .section-title p {
+            color: var(--gray);
+            max-width: 600px;
+            margin: 0 auto;
+        }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .feature-card {
+            background-color: white;
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+            text-align: center;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .feature-icon {
+            width: 70px;
+            height: 70px;
+            background-color: rgba(212, 169, 106, 0.1);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 20px;
+        }
+
+        .feature-icon i {
+            font-size: 1.8rem;
+            color: var(--secondary);
+        }
+
+        .feature-card h3 {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            color: var(--primary);
+        }
+
+        .feature-card p {
+            color: var(--gray);
+        }
+
+        /* Footer */
+        footer {
+            background: linear-gradient(rgba(42, 75, 62, 0.9), rgba(42, 75, 62, 0.9)), url('static/img/bg-img/3.jpg') center/cover no-repeat;
+            color: white;
+            padding: 80px 0 0;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-column h3 {
+            font-size: 1.3rem;
+            margin-bottom: 25px;
+            position: relative;
+            padding-bottom: 10px;
+        }
+
+        .footer-column h3::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 40px;
+            height: 2px;
+            background-color: var(--secondary);
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            transition: var(--transition);
+        }
+
+        .footer-links a:hover {
+            color: var(--secondary);
+            padding-left: 5px;
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 25px 0;
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            opacity: 0.8;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 992px) {
+            .scan-container {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: fixed;
+                top: 70px;
+                left: -100%;
+                width: 80%;
+                height: calc(100vh - 70px);
+                background-color: white;
+                flex-direction: column;
+                padding: 40px 20px;
+                transition: var(--transition);
+                box-shadow: 5px 0 15px rgba(0, 0, 0, 0.1);
+            }
+            
+            .nav-menu.active {
+                left: 0;
+            }
+            
+            .mobile-toggle {
+                display: block;
+            }
+            
+            .hero h1 {
+                font-size: 1.8rem;
+            }
+            
+            .scan-content h2 {
+                font-size: 1.8rem;
+            }
+            
+            .scan-card {
+                padding: 25px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero {
+                height: 35vh;
+            }
+            
+            .hero h1 {
+                font-size: 1.6rem;
+            }
+            
+            .features-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container header-container">
+            <div class="logo">
+                <img src="static/img/core-img/logo.png" alt="Coffee Traceability Logo">
+                <span class="logo-text">CoffeeTrace</span>
+            </div>
+            
+            <div class="mobile-toggle">
+                <i class="fas fa-bars"></i>
+            </div>
+            
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="RetrieveData" class="nav-link">Retrieve Product Data</a></li>
+                    <li><a href="AuthenticateScan" class="nav-link active">Authenticate Scan</a></li>
+                    <li><a href="index" class="nav-link">Logout</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Authenticate Product Scan</h1>
+            <p>Upload barcode images to verify product authenticity and access detailed traceability information</p>
+        </div>
+    </section>
+
+    <!-- Scan Section -->
+    <section class="scan-section">
+        <div class="container">
+            <div class="scan-container">
+                <div class="scan-content">
+                    <h2>Verify Product Authenticity</h2>
+                    <p>Upload a barcode image to authenticate products and access complete blockchain-based traceability information. Our system will verify the product's authenticity and provide detailed supply chain data.</p>
+                    
+                    <div class="feature-card">
+                        <div class="feature-icon">
+                            <i class="fas fa-qrcode"></i>
+                        </div>
+                        <h3>Barcode Scanning</h3>
+                        <p>Our advanced image recognition technology can read various barcode formats to quickly identify products.</p>
+                    </div>
+                </div>
+                
+                <div class="scan-card">
+                    <h3>Upload Barcode Image</h3>
+                    
+                    <!-- Message Display -->
+                    {% if msg %}
+                    <div class="alert alert-danger">
+                        {{ msg | safe }}
+                    </div>
+                    {% endif %}
+                    
+                    <form name="f1" method="post" action="/AuthenticateScanAction" enctype="multipart/form-data" id="scanForm">
+                        <div class="form-group">
+                            <div class="file-upload-area" id="dropArea">
+                                <div class="file-upload-icon">
+                                    <i class="fas fa-barcode"></i>
+                                </div>
+                                <div class="file-upload-text">
+                                    <h4>Select a barcode image</h4>
+                                    <p>or drag and drop it here</p>
+                                </div>
+                                <div class="file-upload-btn" id="browseBtn">Browse Files</div>
+                                <input type="file" class="file-input" id="fileInput" name="t1" accept="image/*" required>
+                                <div class="file-info">
+                                    <p>Supported formats: JPG, PNG, JPEG</p>
+                                    <div class="supported-formats">
+                                        <span class="format-badge">JPG</span>
+                                        <span class="format-badge">PNG</span>
+                                        <span class="format-badge">JPEG</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div id="preview"></div>
+                        
+                        <button type="submit" class="btn btn-primary" style="width: 100%;" id="submitBtn" disabled>
+                            <i class="fas fa-search"></i> Authenticate Scan
+                        </button>
+                    </form>
+                    
+                    <div style="margin-top: 20px; text-align: center;">
+                        <p style="font-size: 0.9rem; color: var(--gray);">
+                            Don't have a barcode image? <a href="RetrieveData" style="color: var(--secondary);">Try product ID search</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features-section">
+        <div class="container">
+            <div class="section-title">
+                <h2>Why Authenticate Scans?</h2>
+                <p>Our barcode authentication system provides multiple benefits for product verification</p>
+            </div>
+            
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-shield-alt"></i>
+                    </div>
+                    <h3>Product Authentication</h3>
+                    <p>Verify that products are genuine and not counterfeit using our blockchain-based verification system.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-history"></i>
+                    </div>
+                    <h3>Supply Chain Transparency</h3>
+                    <p>Access complete product journey information from farm to consumer with full traceability.</p>
+                </div>
+                
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-certificate"></i>
+                    </div>
+                    <h3>Quality Assurance</h3>
+                    <p>Ensure product quality standards are maintained throughout the supply chain with verified certifications.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-column">
+                    <h3>About CoffeeTrace</h3>
+                    <p>A blockchain-based traceability system designed specifically for the Thai coffee supply chain, ensuring transparency and trust for all stakeholders.</p>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="RetrieveData">Retrieve Product Data</a></li>
+                        <li><a href="AuthenticateScan">Authenticate Scan</a></li>
+                        <li><a href="#">Supply Chain Partners</a></li>
+                        <li><a href="#">Documentation</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Us</h3>
+                    <ul class="footer-links">
+                        <li><i class="fas fa-map-marker-alt"></i> Bangkok, Thailand</li>
+                        <li><i class="fas fa-envelope"></i> info@coffeetrace.com</li>
+                        <li><i class="fas fa-phone"></i> +66 123 456 789</li>
+                    </ul>
+                </div>
+            </div>
+            
+            <div class="footer-bottom">
+                <p>&copy; <script>document.write(new Date().getFullYear());</script> CoffeeTrace | Blockchain-Based Thai Coffee Supply Chain Traceability System</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.6.0/jquery.min.js"></script>
+    <script>
+        $(document).ready(function() {
+            // Mobile menu toggle
+            $('.mobile-toggle').click(function() {
+                $('.nav-menu').toggleClass('active');
+            });
+            
+            // File upload functionality
+            const dropArea = $('#dropArea');
+            const fileInput = $('#fileInput');
+            const browseBtn = $('#browseBtn');
+            const preview = $('#preview');
+            const submitBtn = $('#submitBtn');
+            const scanForm = $('#scanForm');
+            
+            // Browse button click
+            browseBtn.on('click', function() {
+                fileInput.click();
+            });
+            
+            // File input change
+            fileInput.on('change', function() {
+                const file = this.files[0];
+                if (file) {
+                    handleFile(file);
+                }
+            });
+            
+            // Drag and drop functionality
+            dropArea.on('dragover', function(e) {
+                e.preventDefault();
+                dropArea.addClass('dragover');
+            });
+            
+            dropArea.on('dragleave', function() {
+                dropArea.removeClass('dragover');
+            });
+            
+            dropArea.on('drop', function(e) {
+                e.preventDefault();
+                dropArea.removeClass('dragover');
+                
+                const file = e.originalEvent.dataTransfer.files[0];
+                if (file) {
+                    fileInput[0].files = e.originalEvent.dataTransfer.files;
+                    handleFile(file);
+                }
+            });
+            
+            // Handle file selection
+            function handleFile(file) {
+                // Check if file is an image
+                if (!file.type.match('image.*')) {
+                    alert('Please select an image file (JPG, PNG, JPEG)');
+                    return;
+                }
+                
+                // Enable submit button
+                submitBtn.prop('disabled', false);
+                
+                // Create preview
+                const reader = new FileReader();
+                
+                reader.onload = function(e) {
+                    const previewItem = $('<div class="preview-item"></div>');
+                    const img = $('<img>').attr('src', e.target.result);
+                    const removeBtn = $('<span><i class="fas fa-times"></i></span>');
+                    
+                    previewItem.append(img).append(removeBtn);
+                    preview.empty().append(previewItem);
+                    
+                    // Remove preview on click
+                    removeBtn.on('click', function() {
+                        previewItem.remove();
+                        fileInput.val('');
+                        submitBtn.prop('disabled', true);
+                    });
+                };
+                
+                reader.readAsDataURL(file);
+            }
+            
+            // Form validation
+            function validate(form) {
+                if (!fileInput.val()) {
+                    alert('Please select a barcode image to upload');
+                    return false;
+                }
+                return true;
+            }
+            
+            // Close mobile menu when clicking on a link
+            $('.nav-link').click(function() {
+                $('.nav-menu').removeClass('active');
+            });
+        });
+    </script>
+</body>
+
+</html>
