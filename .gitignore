@@ -1,0 +1,10 @@
+node_modules/
+.env
+artifacts/
+cache/
+coverage/
+typechain/
+typechain-types/
+*.msi
+*.zip
+package-lock.json
